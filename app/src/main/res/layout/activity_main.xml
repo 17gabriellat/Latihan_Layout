@@ -1,733 +1,1001 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:paddingStart="16dp"
-    android:paddingEnd="16dp"
-    android:paddingTop="8dp"
-    android:paddingBottom="8dp">
-
-    <!-- alamat + notif -->
-    <RelativeLayout
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:gravity="center_vertical">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <!-- Kiri: icon location + 2 baris text -->
-        <LinearLayout
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-
-            <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:layout_marginEnd="8dp"
-                android:src="@drawable/location" />
-
-            <LinearLayout
-                android:orientation="vertical"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-
-                <TextView
-                    android:id="@+id/tv_address_line"
-                    android:text="336 Lamberts Ln"
-                    android:textStyle="bold"
-                    android:textColor="#1B1D1F"
-                    android:textSize="16sp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
-
-                <TextView
-                    android:id="@+id/tv_address_city"
-                    android:text="Brooklyn, NY 11235"
-                    android:textColor="@color/grey"
-                    android:textSize="12sp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Kanan: lonceng notif -->
-        <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
-            android:layout_alignParentEnd="true"
-            android:src="@drawable/notification" />
-    </RelativeLayout>
-
-    <!-- Search bar -->
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:background="@color/green"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp">
-
-        <!-- Icon Search -->
-        <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_centerVertical="true"
-            android:layout_alignParentStart="true"
-            android:src="@drawable/search" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="24dp"
-            android:layout_marginEnd="8dp"
-            android:text="Search in Products..."
-            android:textColor="@color/grey"/>
-
-        <!-- ikon mic -->
-        <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_centerVertical="true"
-            android:layout_alignParentEnd="true"
-            android:src="mic" />
-    </RelativeLayout>
-
-    <!-- bulat bulat -->
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:scrollbars="none">
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp">
-
-            <!-- Organic -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal"
-                android:layout_marginEnd="12dp">
-
-                <FrameLayout
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
-                    android:background="@drawable/bg_circle"
-                    android:layout_gravity="center">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/organic"
-                        android:layout_gravity="center"
-                        android:scaleType="centerCrop"
-                        android:clipToOutline="true"/>
-                </FrameLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Organic"
-                    android:textSize="14sp"
-                    android:textColor="@android:color/black"
-                    android:layout_marginTop="4dp"/>
-            </LinearLayout>
-
-            <!-- Seasonal -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal"
-                android:layout_marginEnd="12dp">
-
-                <FrameLayout
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
-                    android:background="@drawable/bg_circle_border"
-                    android:layout_gravity="center">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/strawberry"
-                        android:layout_gravity="center"
-                        android:scaleType="centerCrop"
-                        android:clipToOutline="true" />
-                </FrameLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Seasonal"
-                    android:textSize="14sp"
-                    android:textColor="@android:color/black"
-                    android:layout_marginTop="4dp"/>
-            </LinearLayout>
-
-            <!-- Fresh -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal"
-                android:layout_marginEnd="12dp">
-
-                <FrameLayout
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
-                    android:background="@drawable/bg_circle_border"
-                    android:layout_gravity="center">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/fresh"
-                        android:layout_gravity="center"
-                        android:scaleType="centerCrop"
-                        android:clipToOutline="true" />
-                </FrameLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Fresh"
-                    android:textSize="14sp"
-                    android:textColor="@android:color/black"
-                    android:layout_marginTop="4dp"/>
-            </LinearLayout>
-
-            <!-- Vegan -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal"
-                android:layout_marginEnd="12dp">
-
-                <FrameLayout
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
-                    android:background="@drawable/bg_circle_border"
-                    android:layout_gravity="center">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/avocado"
-                        android:layout_gravity="center"
-                        android:scaleType="centerCrop"
-                        android:clipToOutline="true" />
-                </FrameLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Vegan"
-                    android:textSize="14sp"
-                    android:textColor="@android:color/black"
-                    android:layout_marginTop="4dp"/>
-            </LinearLayout>
-
-            <!-- DLL -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal"
-                android:layout_marginEnd="12dp">
-
-                <FrameLayout
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
-                    android:background="@drawable/bg_circle_border"
-                    android:layout_gravity="center">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:src="@drawable/avocado"
-                        android:layout_gravity="center"
-                        android:scaleType="centerCrop"
-                        android:clipToOutline="true" />
-                </FrameLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Vegan"
-                    android:textSize="14sp"
-                    android:textColor="@android:color/black"
-                    android:layout_marginTop="4dp"/>
-            </LinearLayout>
-
-        </LinearLayout>
-    </HorizontalScrollView>
-
-    <!-- Banner Promo Horizontal -->
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:scrollbars="none">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingBottom="8dp"
-            android:layout_marginBottom="8dp">
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
 
-            <!-- Banner Card 1 -->
-            <LinearLayout
-                android:orientation="horizontal"
-                android:layout_width="300dp"
-                android:layout_height="180dp"
-                android:layout_marginEnd="12dp"
-                android:padding="16dp"
-                android:background="@drawable/bg_banner_card"
-                android:elevation="2dp"
+            <!-- alamat + notif -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
                 android:gravity="center_vertical">
 
-                <!-- Text Promo -->
+                <!-- Kiri: icon location + 2 baris text -->
                 <LinearLayout
-                    android:orientation="vertical"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1">
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
 
-                    <TextView
-                        android:text="Fresh Veggies"
-                        android:textColor="#2B572C"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="8dp"
+                        android:src="@drawable/location" />
 
-                    <TextView
-                        android:text="25%"
-                        android:textColor="#2B572C"
-                        android:textSize="32sp"
-                        android:textStyle="bold"
-                        android:layout_marginTop="4dp"
+                    <LinearLayout
+                        android:orientation="vertical"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
+                        android:layout_height="wrap_content">
 
-                    <TextView
-                        android:text="OFF AT CHECKOUT"
-                        android:background="@drawable/bg_discount_badge"
-                        android:textColor="#2B572C"
-                        android:textSize="12sp"
-                        android:paddingLeft="8dp"
-                        android:paddingRight="8dp"
-                        android:paddingTop="4dp"
-                        android:paddingBottom="4dp"
-                        android:layout_marginTop="4dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
+                        <TextView
+                            android:id="@+id/tv_address_line"
+                            android:text="336 Lamberts Ln"
+                            android:textStyle="bold"
+                            android:textColor="#1B1D1F"
+                            android:textSize="16sp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
 
-                    <Button
-                        android:text="Shop Now"
-                        android:textAllCaps="false"
-                        android:textSize="14sp"
-                        android:backgroundTint="#2B572C"
-                        android:textColor="#FFFFFF"
-                        android:layout_marginTop="8dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawableEnd="@drawable/outline_arrow_forward_ios_24" />
+                        <TextView
+                            android:id="@+id/tv_address_city"
+                            android:text="Brooklyn, NY 11235"
+                            android:textColor="@color/grey"
+                            android:textSize="12sp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+                    </LinearLayout>
                 </LinearLayout>
 
-                <!-- Gambar sayuran -->
+                <!-- Kanan: lonceng notif -->
                 <ImageView
-                    android:layout_width="100dp"
-                    android:layout_height="match_parent"
-                    android:src="@drawable/veggie"
-                    android:scaleType="centerCrop"
-                    android:layout_marginStart="8dp" />
-            </LinearLayout>
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_alignParentEnd="true"
+                    android:src="@drawable/notification" />
+            </RelativeLayout>
 
+            <!-- Search bar -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@color/green"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp">
+
+                <!-- Icon Search -->
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentStart="true"
+                    android:src="@drawable/search" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="Search in Products..."
+                    android:textColor="@color/grey"/>
+
+                <!-- ikon mic -->
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentEnd="true"
+                    android:src="mic" />
+            </RelativeLayout>
+
+            <!-- bulat bulat -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp">
+
+                    <!-- Organic -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:layout_marginEnd="12dp">
+
+                        <FrameLayout
+                            android:layout_width="72dp"
+                            android:layout_height="72dp"
+                            android:background="@drawable/bg_circle"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:src="@drawable/organic"
+                                android:layout_gravity="center"
+                                android:scaleType="centerCrop"
+                                android:clipToOutline="true"/>
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Organic"
+                            android:textSize="14sp"
+                            android:textColor="@android:color/black"
+                            android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+
+                    <!-- Seasonal -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:layout_marginEnd="12dp">
+
+                        <FrameLayout
+                            android:layout_width="72dp"
+                            android:layout_height="72dp"
+                            android:background="@drawable/bg_circle_border"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:src="@drawable/strawberry"
+                                android:layout_gravity="center"
+                                android:scaleType="centerCrop"
+                                android:clipToOutline="true" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Seasonal"
+                            android:textSize="14sp"
+                            android:textColor="@android:color/black"
+                            android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+
+                    <!-- Fresh -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:layout_marginEnd="12dp">
+
+                        <FrameLayout
+                            android:layout_width="72dp"
+                            android:layout_height="72dp"
+                            android:background="@drawable/bg_circle_border"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:src="@drawable/fresh"
+                                android:layout_gravity="center"
+                                android:scaleType="centerCrop"
+                                android:clipToOutline="true" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Fresh"
+                            android:textSize="14sp"
+                            android:textColor="@android:color/black"
+                            android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+
+                    <!-- Vegan -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:layout_marginEnd="12dp">
+
+                        <FrameLayout
+                            android:layout_width="72dp"
+                            android:layout_height="72dp"
+                            android:background="@drawable/bg_circle_border"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:src="@drawable/avocado"
+                                android:layout_gravity="center"
+                                android:scaleType="centerCrop"
+                                android:clipToOutline="true" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Vegan"
+                            android:textSize="14sp"
+                            android:textColor="@android:color/black"
+                            android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+
+                    <!-- DLL -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:layout_marginEnd="12dp">
+
+                        <FrameLayout
+                            android:layout_width="72dp"
+                            android:layout_height="72dp"
+                            android:background="@drawable/bg_circle_border"
+                            android:layout_gravity="center">
+
+                            <ImageView
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:src="@drawable/avocado"
+                                android:layout_gravity="center"
+                                android:scaleType="centerCrop"
+                                android:clipToOutline="true" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Vegan"
+                            android:textSize="14sp"
+                            android:textColor="@android:color/black"
+                            android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Banner Promo Horizontal -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="8dp"
+                    android:layout_marginBottom="8dp">
+
+                    <!-- Banner Card 1 -->
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_width="300dp"
+                        android:layout_height="180dp"
+                        android:layout_marginEnd="12dp"
+                        android:padding="16dp"
+                        android:background="@drawable/bg_banner_card"
+                        android:elevation="2dp"
+                        android:gravity="center_vertical">
+
+                        <!-- Text Promo -->
+                        <LinearLayout
+                            android:orientation="vertical"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1">
+
+                            <TextView
+                                android:text="Fresh Veggies"
+                                android:textColor="#2B572C"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+
+                            <TextView
+                                android:text="25%"
+                                android:textColor="#2B572C"
+                                android:textSize="32sp"
+                                android:textStyle="bold"
+                                android:layout_marginTop="4dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+
+                            <TextView
+                                android:text="OFF AT CHECKOUT"
+                                android:background="@drawable/bg_discount_badge"
+                                android:textColor="#2B572C"
+                                android:textSize="12sp"
+                                android:paddingLeft="8dp"
+                                android:paddingRight="8dp"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="4dp"
+                                android:layout_marginTop="4dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+
+                            <Button
+                                android:text="Shop Now"
+                                android:textAllCaps="false"
+                                android:textSize="14sp"
+                                android:backgroundTint="#2B572C"
+                                android:textColor="#FFFFFF"
+                                android:layout_marginTop="8dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:drawableEnd="@drawable/outline_arrow_forward_ios_24" />
+                        </LinearLayout>
+
+                        <!-- Gambar sayuran -->
+                        <ImageView
+                            android:layout_width="100dp"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/veggie"
+                            android:scaleType="centerCrop"
+                            android:layout_marginStart="8dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_width="300dp"
+                        android:layout_height="180dp"
+                        android:layout_marginEnd="12dp"
+                        android:padding="16dp"
+                        android:background="@drawable/bg_banner_card"
+                        android:elevation="2dp"
+                        android:gravity="center_vertical">
+
+                        <!-- Text Promo -->
+                        <LinearLayout
+                            android:orientation="vertical"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1">
+
+                            <TextView
+                                android:text="Fresh Veggies"
+                                android:textColor="#2B572C"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+
+                            <TextView
+                                android:text="25%"
+                                android:textColor="#2B572C"
+                                android:textSize="32sp"
+                                android:textStyle="bold"
+                                android:layout_marginTop="4dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+
+                            <TextView
+                                android:text="OFF AT CHECKOUT"
+                                android:background="@drawable/bg_discount_badge"
+                                android:textColor="#2B572C"
+                                android:textSize="12sp"
+                                android:paddingLeft="8dp"
+                                android:paddingRight="8dp"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="4dp"
+                                android:layout_marginTop="4dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+
+                            <Button
+                                android:text="Shop Now"
+                                android:textAllCaps="false"
+                                android:textSize="14sp"
+                                android:backgroundTint="#2B572C"
+                                android:textColor="#FFFFFF"
+                                android:layout_marginTop="8dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:drawableEnd="@drawable/outline_arrow_forward_ios_24" />
+                        </LinearLayout>
+
+                        <!-- Gambar sayuran -->
+                        <ImageView
+                            android:layout_width="100dp"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/veggie"
+                            android:scaleType="centerCrop"
+                            android:layout_marginStart="8dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_width="300dp"
+                        android:layout_height="180dp"
+                        android:layout_marginEnd="12dp"
+                        android:padding="16dp"
+                        android:background="@drawable/bg_banner_card"
+                        android:elevation="2dp"
+                        android:gravity="center_vertical">
+
+                        <!-- Text Promo -->
+                        <LinearLayout
+                            android:orientation="vertical"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1">
+
+                            <TextView
+                                android:text="Fresh Veggies"
+                                android:textColor="#2B572C"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+
+                            <TextView
+                                android:text="25%"
+                                android:textColor="#2B572C"
+                                android:textSize="32sp"
+                                android:textStyle="bold"
+                                android:layout_marginTop="4dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+
+                            <TextView
+                                android:text="OFF AT CHECKOUT"
+                                android:background="@drawable/bg_discount_badge"
+                                android:textColor="#2B572C"
+                                android:textSize="12sp"
+                                android:paddingLeft="8dp"
+                                android:paddingRight="8dp"
+                                android:paddingTop="4dp"
+                                android:paddingBottom="4dp"
+                                android:layout_marginTop="4dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+
+                            <Button
+                                android:text="Shop Now"
+                                android:textAllCaps="false"
+                                android:textSize="14sp"
+                                android:backgroundTint="#2B572C"
+                                android:textColor="#FFFFFF"
+                                android:layout_marginTop="8dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:drawableEnd="@drawable/outline_arrow_forward_ios_24" />
+                        </LinearLayout>
+
+                        <!-- Gambar sayuran -->
+                        <ImageView
+                            android:layout_width="100dp"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/veggie"
+                            android:scaleType="centerCrop"
+                            android:layout_marginStart="8dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Categories -->
             <LinearLayout
-                android:orientation="horizontal"
-                android:layout_width="300dp"
-                android:layout_height="180dp"
-                android:layout_marginEnd="12dp"
-                android:padding="16dp"
-                android:background="@drawable/bg_banner_card"
-                android:elevation="2dp"
-                android:gravity="center_vertical">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="16dp">
 
-                <!-- Text Promo -->
-                <LinearLayout
-                    android:orientation="vertical"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1">
+                <!-- Header -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp">
 
                     <TextView
-                        android:text="Fresh Veggies"
-                        android:textColor="#2B572C"
-                        android:textSize="18sp"
+                        android:text="Categories"
                         android:textStyle="bold"
+                        android:textSize="16sp"
+                        android:textColor="@color/black"
+                        android:layout_alignParentStart="true"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
 
                     <TextView
-                        android:text="25%"
-                        android:textColor="#2B572C"
-                        android:textSize="32sp"
-                        android:textStyle="bold"
-                        android:layout_marginTop="4dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-
-                    <TextView
-                        android:text="OFF AT CHECKOUT"
-                        android:background="@drawable/bg_discount_badge"
-                        android:textColor="#2B572C"
+                        android:text="See All"
+                        android:textColor="@color/grey"
                         android:textSize="12sp"
-                        android:paddingLeft="8dp"
-                        android:paddingRight="8dp"
-                        android:paddingTop="4dp"
-                        android:paddingBottom="4dp"
-                        android:layout_marginTop="4dp"
+                        android:layout_alignParentEnd="true"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
+                </RelativeLayout>
 
-                    <Button
-                        android:text="Shop Now"
-                        android:textAllCaps="false"
-                        android:textSize="14sp"
-                        android:backgroundTint="#2B572C"
-                        android:textColor="#FFFFFF"
-                        android:layout_marginTop="8dp"
+                <!-- Grid 2 baris x 4 kolom -->
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="4"
+                    android:alignmentMode="alignMargins"
+                    android:rowCount="2"
+                    android:useDefaultMargins="true">
+
+                    <!-- Item 1: Discounts -->
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="center"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawableEnd="@drawable/outline_arrow_forward_ios_24" />
-                </LinearLayout>
+                        android:layout_height="wrap_content">
 
-                <!-- Gambar sayuran -->
-                <ImageView
-                    android:layout_width="100dp"
-                    android:layout_height="match_parent"
-                    android:src="@drawable/veggie"
-                    android:scaleType="centerCrop"
-                    android:layout_marginStart="8dp" />
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/baseline_percent_24"
+                            android:scaleType="centerInside"
+                            android:background="#134E3A"
+                            android:padding="12dp" />
+
+                        <TextView
+                            android:text="Discounts"
+                            android:textSize="12sp"
+                            android:textColor="@color/black"
+                            android:layout_marginTop="4dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <!-- Item 2: Fruits & Veg -->
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/avocado"
+                            android:scaleType="centerInside"
+                            android:background="@color/green"
+                            android:padding="12dp" />
+
+                        <TextView
+                            android:text="Fruits &amp; Ve..."
+                            android:textSize="12sp"
+                            android:textColor="@color/black"
+                            android:layout_marginTop="4dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <!-- Item 3: Meat & Poultry -->
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/organic"
+                            android:scaleType="centerInside"
+                            android:background="@color/green"
+                            android:padding="12dp" />
+
+                        <TextView
+                            android:text="Meat &amp; Poultry"
+                            android:textSize="12sp"
+                            android:textColor="@color/black"
+                            android:layout_marginTop="4dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <!-- Item 4: Fish & Seafood -->
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/organic"
+                            android:scaleType="centerInside"
+                            android:background="@color/green"
+                            android:padding="12dp" />
+
+                        <TextView
+                            android:text="Meat &amp; Poultry"
+                            android:textSize="12sp"
+                            android:textColor="@color/black"
+                            android:layout_marginTop="4dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <!-- Item 5: Breakfast -->
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/organic"
+                            android:scaleType="centerInside"
+                            android:background="@color/green"
+                            android:padding="12dp" />
+
+                        <TextView
+                            android:text="Meat &amp; Poultry"
+                            android:textSize="12sp"
+                            android:textColor="@color/black"
+                            android:layout_marginTop="4dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <!-- Item 6: Bakery -->
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/organic"
+                            android:scaleType="centerInside"
+                            android:background="@color/green"
+                            android:padding="12dp" />
+
+                        <TextView
+                            android:text="Meat &amp; Poultry"
+                            android:textSize="12sp"
+                            android:textColor="@color/black"
+                            android:layout_marginTop="4dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <!-- Item 7: Frozen Food 1 -->
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/organic"
+                            android:scaleType="centerInside"
+                            android:background="@color/green"
+                            android:padding="12dp" />
+
+                        <TextView
+                            android:text="Meat &amp; Poultry"
+                            android:textSize="12sp"
+                            android:textColor="@color/black"
+                            android:layout_marginTop="4dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <!-- Item 8: Frozen Food 2 -->
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/organic"
+                            android:scaleType="centerInside"
+                            android:background="@color/green"
+                            android:padding="12dp" />
+
+                        <TextView
+                            android:text="Frozen Food 2"
+                            android:textSize="12sp"
+                            android:textColor="@color/black"
+                            android:layout_marginTop="4dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                </GridLayout>
             </LinearLayout>
 
-            <LinearLayout
-                android:orientation="horizontal"
-                android:layout_width="300dp"
-                android:layout_height="180dp"
-                android:layout_marginEnd="12dp"
-                android:padding="16dp"
-                android:background="@drawable/bg_banner_card"
-                android:elevation="2dp"
-                android:gravity="center_vertical">
+            <!-- Recipes Section -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Recipes"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp" />
 
-                <!-- Text Promo -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="See All"
+                    android:layout_gravity="end"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/grey"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp" />
+            </FrameLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
                 <LinearLayout
-                    android:orientation="vertical"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1">
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp">
 
-                    <TextView
-                        android:text="Fresh Veggies"
-                        android:textColor="#2B572C"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
+                    <!-- 1 Recipe Card -->
+                    <FrameLayout
+                        android:layout_width="240dp"
+                        android:layout_height="160dp"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/bg_rounded"
+                        android:clipToOutline="true">
 
-                    <TextView
-                        android:text="25%"
-                        android:textColor="#2B572C"
-                        android:textSize="32sp"
-                        android:textStyle="bold"
-                        android:layout_marginTop="4dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/organic" />
 
-                    <TextView
-                        android:text="OFF AT CHECKOUT"
-                        android:background="@drawable/bg_discount_badge"
-                        android:textColor="#2B572C"
-                        android:textSize="12sp"
-                        android:paddingLeft="8dp"
-                        android:paddingRight="8dp"
-                        android:paddingTop="4dp"
-                        android:paddingBottom="4dp"
-                        android:layout_marginTop="4dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:padding="12dp"
+                            android:background="#66000000"
+                            android:gravity="bottom">
 
-                    <Button
-                        android:text="Shop Now"
-                        android:textAllCaps="false"
-                        android:textSize="14sp"
-                        android:backgroundTint="#2B572C"
-                        android:textColor="#FFFFFF"
-                        android:layout_marginTop="8dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:drawableEnd="@drawable/outline_arrow_forward_ios_24" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Avocado Honey Smoothie"
+                                android:textColor="@android:color/white"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <Button
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="View Recipe"
+                                android:textAllCaps="false"
+                                android:textSize="14sp"
+                                android:layout_marginTop="4dp"
+                                android:backgroundTint="#FFFFFF"
+                                android:textColor="#1B1D1F"
+                                style="?android:attr/borderlessButtonStyle"/>
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="240dp"
+                        android:layout_height="160dp"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/bg_rounded"
+                        android:clipToOutline="true">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/organic" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:padding="12dp"
+                            android:background="#66000000"
+                            android:gravity="bottom">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Avocado Honey Smoothie"
+                                android:textColor="@android:color/white"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <Button
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="View Recipe"
+                                android:textAllCaps="false"
+                                android:textSize="14sp"
+                                android:layout_marginTop="4dp"
+                                android:backgroundTint="#FFFFFF"
+                                android:textColor="#1B1D1F"
+                                style="?android:attr/borderlessButtonStyle"/>
+                        </LinearLayout>
+                    </FrameLayout>
                 </LinearLayout>
-
-                <!-- Gambar sayuran -->
-                <ImageView
-                    android:layout_width="100dp"
-                    android:layout_height="match_parent"
-                    android:src="@drawable/veggie"
-                    android:scaleType="centerCrop"
-                    android:layout_marginStart="8dp" />
-            </LinearLayout>
+            </HorizontalScrollView>
         </LinearLayout>
-    </HorizontalScrollView>
+    </ScrollView>
 
-    <!-- Categories -->
+    <!-- Bottom Navigation Bar -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="16dp">
+        android:layout_height="72dp"
+        android:orientation="horizontal"
+        android:background="@android:color/white"
+        android:gravity="center"
+        android:elevation="4dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
 
-        <!-- Header -->
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp">
+        <!-- Home -->
+        <LinearLayout
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/baseline_home_24" />
+
 
             <TextView
-                android:text="Categories"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:textColor="@color/black"
-                android:layout_alignParentStart="true"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-
-            <TextView
-                android:text="See All"
-                android:textColor="@color/grey"
+                android:layout_height="wrap_content"
+                android:text="Home"
                 android:textSize="12sp"
-                android:layout_alignParentEnd="true"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- Discover -->
+        <LinearLayout
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/baseline_home_24" />
+
+
+            <TextView
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-        </RelativeLayout>
+                android:layout_height="wrap_content"
+                android:text="Discover"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
 
-        <!-- Grid 2 baris x 4 kolom -->
-        <GridLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:columnCount="4"
-            android:alignmentMode="alignMargins"
-            android:rowCount="2"
-            android:useDefaultMargins="true">
+        <!-- Cart -->
+        <LinearLayout
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center">
 
-            <!-- Item 1: Discounts -->
-            <LinearLayout
-                android:orientation="vertical"
-                android:gravity="center"
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/baseline_home_24" />
+
+
+            <TextView
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:text="Cart"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
 
-                <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/baseline_percent_24"
-                    android:scaleType="centerInside"
-                    android:background="#134E3A"
-                    android:padding="12dp" />
+        <!-- Orders -->
+        <LinearLayout
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center">
 
-                <TextView
-                    android:text="Discounts"
-                    android:textSize="12sp"
-                    android:textColor="@color/black"
-                    android:layout_marginTop="4dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/baseline_home_24" />
 
-            <!-- Item 2: Fruits & Veg -->
-            <LinearLayout
-                android:orientation="vertical"
-                android:gravity="center"
+
+            <TextView
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:text="Orders"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
 
-                <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/avocado"
-                    android:scaleType="centerInside"
-                    android:background="@color/green"
-                    android:padding="12dp" />
+        <!-- Profile -->
+        <LinearLayout
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center">
 
-                <TextView
-                    android:text="Fruits & Ve..."
-                    android:textSize="12sp"
-                    android:textColor="@color/black"
-                    android:layout_marginTop="4dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/baseline_home_24" />
 
-            <!-- Item 3: Meat & Poultry -->
-            <LinearLayout
-                android:orientation="vertical"
-                android:gravity="center"
+
+            <TextView
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-
-                <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/organic"
-                    android:scaleType="centerInside"
-                    android:background="@color/green"
-                    android:padding="12dp" />
-
-                <TextView
-                    android:text="Meat & Poultry"
-                    android:textSize="12sp"
-                    android:textColor="@color/black"
-                    android:layout_marginTop="4dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-
-            <!-- Item 4: Fish & Seafood -->
-            <LinearLayout
-                android:orientation="vertical"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-
-                <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/organic"
-                    android:scaleType="centerInside"
-                    android:background="@color/green"
-                    android:padding="12dp" />
-
-                <TextView
-                    android:text="Meat & Poultry"
-                    android:textSize="12sp"
-                    android:textColor="@color/black"
-                    android:layout_marginTop="4dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-
-            <!-- Item 5: Breakfast -->
-            <LinearLayout
-                android:orientation="vertical"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-
-                <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/organic"
-                    android:scaleType="centerInside"
-                    android:background="@color/green"
-                    android:padding="12dp" />
-
-                <TextView
-                    android:text="Meat & Poultry"
-                    android:textSize="12sp"
-                    android:textColor="@color/black"
-                    android:layout_marginTop="4dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-
-            <!-- Item 6: Bakery -->
-            <LinearLayout
-                android:orientation="vertical"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-
-                <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/organic"
-                    android:scaleType="centerInside"
-                    android:background="@color/green"
-                    android:padding="12dp" />
-
-                <TextView
-                    android:text="Meat & Poultry"
-                    android:textSize="12sp"
-                    android:textColor="@color/black"
-                    android:layout_marginTop="4dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-
-            <!-- Item 7: Frozen Food 1 -->
-            <LinearLayout
-                android:orientation="vertical"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-
-                <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/organic"
-                    android:scaleType="centerInside"
-                    android:background="@color/green"
-                    android:padding="12dp" />
-
-                <TextView
-                    android:text="Meat & Poultry"
-                    android:textSize="12sp"
-                    android:textColor="@color/black"
-                    android:layout_marginTop="4dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-
-            <!-- Item 8: Frozen Food 2 -->
-            <LinearLayout
-                android:orientation="vertical"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-
-                <ImageView
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:src="@drawable/organic"
-                    android:scaleType="centerInside"
-                    android:background="@color/green"
-                    android:padding="12dp" />
-
-                <TextView
-                    android:text="Meat & Poultry"
-                    android:textSize="12sp"
-                    android:textColor="@color/black"
-                    android:layout_marginTop="4dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-
-        </GridLayout>
+                android:layout_height="wrap_content"
+                android:text="Profile"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
     </LinearLayout>
-
 </LinearLayout>
